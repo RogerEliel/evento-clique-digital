@@ -21,7 +21,7 @@ const registerSchema = z.object({
   senha: z.string().min(8, "Senha deve ter pelo menos 8 caracteres"),
   empresa: z.string().optional(),
   role: z.enum(["client", "photographer"], {
-    required_error: "Selecione um tipo de conta"
+    error: "Selecione um tipo de conta"
   }),
   consentimento_lgpd: z.boolean().refine(val => val === true, {
     message: "Você precisa aceitar os termos de uso e política de privacidade"
